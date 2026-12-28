@@ -1,6 +1,6 @@
 # TouchCenter
 触控中心 — 触屏 Windows 桌面控制中心
-# 触控中心 TouchCenter v0.1.0
+# 触控中心 TouchCenter
 
 > 触摸优先的 Windows 桌面控制中心 —— 从屏幕顶边轻轻一划，亮度、音量、媒体、网络、省电和常用工具都在手边。
 
@@ -83,7 +83,7 @@
 
 ### 方式二：便携版
 
-下载 **`TouchCenter-0.1.0-portable.zip`**，解压到一个固定的文件夹（不要直接在压缩包里运行），双击 `TouchCenter.exe` 即可。不写安装目录以外的注册表（只有你在设置里手动开启「开机自启」时才写当前用户的自启项）。不用时退出程序、删除 `TouchCenter.exe` 即卸载。
+下载 **`TouchCenter-portable.zip`**，解压到一个固定的文件夹（不要直接在压缩包里运行），双击 `TouchCenter.exe` 即可。不写安装目录以外的注册表（只有你在设置里手动开启「开机自启」时才写当前用户的自启项）。不用时退出程序、删除 `TouchCenter.exe` 即卸载。
 
 ## 数据位置
 
