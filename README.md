@@ -4,7 +4,7 @@
 
 ## 界面预览
 
-| 桌面壁纸 | 窗口上方 |
+| 控制中心效果 | 概览 |
 | --- | --- |
 | ![控制中心效果](preview-wallpaper.png) | ![概览](preview-over-window.png) |
 
