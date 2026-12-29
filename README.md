@@ -6,7 +6,7 @@
 
 | 桌面壁纸 | 窗口上方 |
 | --- | --- |
-| ![桌面壁纸效果](preview-wallpaper.png) | ![窗口上方效果](preview-over-window.png) |
+| ![控制中心效果](preview-wallpaper.png) | ![概览](preview-over-window.png) |
 
 ---
 
