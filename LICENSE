@@ -1,0 +1,50 @@
+TouchCenter Source License (Non-Commercial / No Paid Distribution)
+TouchCenter 源码许可（非商业 / 禁止收费）
+
+Copyright (c) 2026 nyaawa
+
+1. 免费使用与学习
+   任何人都可以免费下载、运行、复制、修改本项目及其源码，用于个人使用或学习交流。
+
+2. 允许免费再分发
+   可以免费再分发本项目原版或修改版（含源码、安装包、便携版），但必须保留本许可文件与作者署名，并注明出处（TouchCenter / nyaawa）。
+   修改后的版本应说明已作修改，不得冒充原作者作品。
+
+3. 严禁收费
+   未经作者许可，不得以任何形式对本项目（包括源码、安装包、便携版、修改版、衍生作品或其中任何部分）收费、售卖、出租、倒卖、设置付费下载 / 付费墙、捆绑付费销售，或用于其他直接盈利目的。
+
+4. AI 项目与免责声明
+   本项目是一个 AI 辅助项目，代码主要由 AI 生成与修改，按「现状」提供，不附带任何明示或暗示的担保（包括但不限于适用性、稳定性与无错误）。
+   因使用或无法使用本软件造成的任何直接或间接损失，作者不承担责任；使用风险自负。
+
+5. 灵感来源
+   项目灵感来源于 TouchToys 的控制面板部分，本项目纯属个人心血来潮，也参考了 TouchToys 的一部分功能。
+
+6. 第三方组件
+   ZXing.Net（Apache-2.0）、System.Management（MIT）等第三方组件仍适用其各自许可证；installer\Languages\ChineseSimplified.isl 来自 Inno Setup 社区翻译（见文件头部说明）。
+
+---
+
+TouchCenter Source License (Non-Commercial / No Paid Distribution)
+
+Copyright (c) 2026 nyaawa
+
+1. Free use and study
+   Anyone may download, run, copy and modify this project and its source code free of charge for personal use or learning.
+
+2. Free redistribution
+   You may redistribute the original or modified versions (source, installers, portable builds) free of charge, provided you keep this license file and the author's attribution (TouchCenter / nyaawa), and state the origin.
+   Modified versions must indicate that changes were made and must not be presented as the original author's work.
+
+3. No charging
+   Without the author's permission, you may NOT charge for, sell, rent, resell, paywall, bundle for paid sale, or otherwise directly profit from this project (including its source code, installers, portable builds, modified versions, derivative works or any part of them) in any form.
+
+4. AI project and disclaimer
+   This is an AI-assisted project: the code is mainly generated and modified by AI. It is provided "AS IS", without warranty of any kind, express or implied, including but not limited to fitness, stability and freedom from errors.
+   The author is not liable for any direct or indirect loss arising from the use of or inability to use this software; use at your own risk.
+
+5. Inspiration
+   Inspired by the control-center part of TouchToys; this project is a personal side project that also references some TouchToys features.
+
+6. Third-party components
+   Third-party components such as ZXing.Net (Apache-2.0) and System.Management (MIT) remain under their respective licenses; installer\Languages\ChineseSimplified.isl comes from the Inno Setup community translation (see its header).

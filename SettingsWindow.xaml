@@ -1,0 +1,1166 @@
+<Window x:Class="TouchCenter.SettingsWindow"
+        xmlns:loc="clr-namespace:TouchCenter.Services"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{loc:Loc E8A7A6E68EA7E4B8ADE5BF8320C2B720E8AEBEE7BDAE}"
+        Width="780" Height="580"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True"
+        TextOptions.TextFormattingMode="Display"
+        FontFamily="Microsoft YaHei UI">
+    <Window.Resources>
+        <!-- Left navigation item -->
+        <Style x:Key="NavItem" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="#D8FFFFFF" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Margin" Value="0,2" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Bd" CornerRadius="10" Background="Transparent" Padding="12,0" Height="42">
+                            <Grid>
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" />
+                                    <ColumnDefinition Width="*" />
+                                </Grid.ColumnDefinitions>
+                                <Border x:Name="Accent" Width="3" Height="16" CornerRadius="1.5" Background="#FF168BFF"
+                                        VerticalAlignment="Center" Margin="-8,0,6,0" Visibility="Collapsed" />
+                                <ContentPresenter Grid.Column="1" VerticalAlignment="Center" />
+                            </Grid>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#1FFFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#33FFFFFF" />
+                                <Setter TargetName="Accent" Property="Visibility" Value="Visible" />
+                                <Setter Property="Foreground" Value="#FFFFFFFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Settings card -->
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="#1AFFFFFF" />
+            <Setter Property="BorderBrush" Value="#1FFFFFFF" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="16,13" />
+            <Setter Property="Margin" Value="0,0,0,10" />
+        </Style>
+
+        <!-- On / off switch -->
+        <Style x:Key="Toggle" TargetType="CheckBox">
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="CheckBox">
+                        <Grid Width="44" Height="24" Background="Transparent">
+                            <Border x:Name="Track" CornerRadius="12" Background="#47FFFFFF" />
+                            <Ellipse x:Name="Knob" Width="18" Height="18" Fill="White" HorizontalAlignment="Left" Margin="3,0,0,0" />
+                        </Grid>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Track" Property="Background" Value="#FF168BFF" />
+                                <Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right" />
+                                <Setter TargetName="Knob" Property="Margin" Value="0,0,3,0" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Segmented option -->
+        <Style x:Key="Segment" TargetType="RadioButton">
+            <Setter Property="Foreground" Value="#D0FFFFFF" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RadioButton">
+                        <Border x:Name="Bd" CornerRadius="9" Background="#26FFFFFF" Padding="14,7">
+                            <ContentPresenter VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#FF168BFF" />
+                                <Setter Property="Foreground" Value="#FFFFFFFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Thin slider -->
+        <Style x:Key="ThinSlider" TargetType="Slider">
+            <Setter Property="Height" Value="24" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="IsMoveToPointEnabled" Value="True" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid Background="Transparent">
+                            <Border Height="5" CornerRadius="2.5" Background="#40FFFFFF" VerticalAlignment="Center" />
+                            <Track x:Name="PART_Track">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static Slider.DecreaseLarge}" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Grid Background="Transparent">
+                                                    <Border Height="5" CornerRadius="2.5" Background="#F2FFFFFF" VerticalAlignment="Center" />
+                                                </Grid>
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.DecreaseRepeatButton>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="{x:Static Slider.IncreaseLarge}" Focusable="False">
+                                        <RepeatButton.Template>
+                                            <ControlTemplate TargetType="RepeatButton">
+                                                <Border Background="Transparent" />
+                                            </ControlTemplate>
+                                        </RepeatButton.Template>
+                                    </RepeatButton>
+                                </Track.IncreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Width="16" Height="16" Focusable="False">
+                                        <Thumb.Template>
+                                            <ControlTemplate TargetType="Thumb">
+                                                <Border CornerRadius="8" Background="White" />
+                                            </ControlTemplate>
+                                        </Thumb.Template>
+                                    </Thumb>
+                                </Track.Thumb>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Pill button -->
+        <Style x:Key="Pill" TargetType="Button">
+            <Setter Property="Foreground" Value="#FFFFFFFF" />
+            <Setter Property="Background" Value="#2EFFFFFF" />
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Padding" Value="14,0" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Margin" Value="0,0,8,0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" CornerRadius="10" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#47FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#5CFFFFFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryPill" TargetType="Button" BasedOn="{StaticResource Pill}">
+            <Setter Property="Background" Value="#FF168BFF" />
+            <Setter Property="Margin" Value="0,0,0,0" />
+        </Style>
+
+        <!-- Small pill used beside the app-override text boxes -->
+        <Style x:Key="MiniPill" TargetType="Button" BasedOn="{StaticResource Pill}">
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Margin" Value="6,0,0,0" />
+        </Style>
+
+        <!-- Dark rounded text box (指定应用 → 每个磁贴的启动程序) -->
+        <Style x:Key="Input" TargetType="TextBox">
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Padding" Value="9,0" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Foreground" Value="#FFFFFFFF" />
+            <Setter Property="CaretBrush" Value="#FFFFFFFF" />
+            <Setter Property="SelectionBrush" Value="#FF168BFF" />
+            <Setter Property="Background" Value="#26000000" />
+            <Setter Property="BorderBrush" Value="#33FFFFFF" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="TextBox">
+                        <Border x:Name="Bd" CornerRadius="8" Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}">
+                            <ScrollViewer x:Name="PART_ContentHost" Margin="{TemplateBinding Padding}" VerticalAlignment="Center"
+                                          Focusable="False" HorizontalScrollBarVisibility="Hidden" VerticalScrollBarVisibility="Hidden" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsKeyboardFocused" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#FF168BFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Hotkey recorder box (click to record, right-click to clear) -->
+        <Style x:Key="HotkeyRecorder" TargetType="Button">
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Foreground" Value="#FFFFFFFF" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Margin" Value="0,0,6,0" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" CornerRadius="8" Background="#26000000" BorderBrush="#33FFFFFF" BorderThickness="1" Padding="9,0">
+                            <ContentPresenter VerticalAlignment="Center" HorizontalAlignment="Left" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#66FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="Uid" Value="recording">
+                                <Setter TargetName="Bd" Property="BorderBrush" Value="#FF168BFF" />
+                                <Setter TargetName="Bd" Property="Background" Value="#33168BFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <!-- Welcome quick-start guide -->
+        <Style x:Key="WelcomeCard" TargetType="Border">
+            <Setter Property="CornerRadius" Value="12" />
+            <Setter Property="Background" Value="#1AFFFFFF" />
+            <Setter Property="BorderBrush" Value="#1FFFFFFF" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="14,13,14,13" />
+        </Style>
+        <Style x:Key="WelcomeSection" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#FFFFFFFF" />
+        </Style>
+        <Style x:Key="WelcomeRow" TargetType="Grid">
+            <Setter Property="Margin" Value="0,8,0,0" />
+        </Style>
+        <Style x:Key="WelcomeLabel" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#F2FFFFFF" />
+        </Style>
+        <Style x:Key="WelcomeText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Foreground" Value="#B8FFFFFF" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="LineHeight" Value="17" />
+        </Style>
+
+        <!-- Welcome guide toggle (collapsible full quick-start guide) -->
+        <Style x:Key="WelcomeGuideToggle" TargetType="Button">
+            <Setter Property="Foreground" Value="#FFFFFFFF" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="Bd" CornerRadius="12" Background="#1AFFFFFF" BorderBrush="#1FFFFFFF" BorderThickness="1" Padding="14,9,14,9">
+                            <ContentPresenter HorizontalAlignment="Stretch" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#26FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#33FFFFFF" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CardTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="#FFFFFFFF" />
+        </Style>
+        <Style x:Key="Desc" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="Foreground" Value="#B3FFFFFF" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+            <Setter Property="LineHeight" Value="18" />
+        </Style>
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="Foreground" Value="#FFFFFFFF" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+    </Window.Resources>
+
+    <Border CornerRadius="18" Background="#FA17171C" BorderBrush="#40FFFFFF" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Title bar (drag to move) -->
+            <Grid x:Name="Header" Grid.Row="0" Background="Transparent" MouseLeftButtonDown="Header_MouseLeftButtonDown" Margin="18,12,12,10">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="16" Foreground="#FF2E9BFF" VerticalAlignment="Center" Margin="0,0,9,0" />
+                    <TextBlock Text="{loc:Loc E8A7A6E68EA7E4B8ADE5BF8320C2B720E8AEBEE7BDAE}" FontSize="16" FontWeight="Bold" Foreground="#FFFFFFFF" VerticalAlignment="Center" />
+                    <TextBlock x:Name="VersionText" Text="v0.5.0" FontSize="11" Foreground="#99FFFFFF" VerticalAlignment="Center" Margin="10,2,0,0" />
+                </StackPanel>
+                <Button HorizontalAlignment="Right" VerticalAlignment="Center" Width="32" Height="32" Focusable="False" Cursor="Hand"
+                        Click="Close_Click" Background="Transparent" BorderThickness="0">
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="Bd" CornerRadius="16" Background="{TemplateBinding Background}">
+                                <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#F2FFFFFF"
+                                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#33FFFFFF" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+
+            <!-- Body: navigation + content -->
+            <Grid Grid.Row="1">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="200" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Background="#12FFFFFF" CornerRadius="0,0,0,18" Padding="10,2,10,14">
+                    <StackPanel>
+                        <RadioButton x:Name="NavWelcome" Style="{StaticResource NavItem}" GroupName="nav" Tag="welcome" Checked="Nav_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE80F;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                <TextBlock Text="{loc:Loc E6ACA2E8BF8E}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="NavBasic" Style="{StaticResource NavItem}" GroupName="nav" Tag="basic" Checked="Nav_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE713;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                <TextBlock Text="{loc:Loc E59FBAE7A180E8AEBEE7BDAE}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="NavApps" Style="{StaticResource NavItem}" GroupName="nav" Tag="apps" Checked="Nav_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE71D;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                <TextBlock Text="{loc:Loc E68C87E5AE9AE5BA94E794A8}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="NavAppearance" Style="{StaticResource NavItem}" GroupName="nav" Tag="appearance" Checked="Nav_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE790;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                <TextBlock Text="{loc:Loc E5A496E8A782E8AEBEE7BDAE}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </RadioButton>
+                        <RadioButton x:Name="NavAbout" Style="{StaticResource NavItem}" GroupName="nav" Tag="about" Checked="Nav_Checked">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="&#xE946;" FontFamily="Segoe MDL2 Assets" FontSize="14" VerticalAlignment="Center" Margin="0,0,10,0" />
+                                <TextBlock Text="{loc:Loc E585B3E4BA8E}" VerticalAlignment="Center" />
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+                </Border>
+
+                <ScrollViewer x:Name="BodyScroll" Grid.Column="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled"
+                              PanningMode="VerticalOnly" Focusable="False">
+                    <StackPanel Margin="26,2,26,22">
+
+                        <!-- 欢迎：欢迎 + 核心手势；完整说明折叠在下方（首次打开设置时默认展开） -->
+                        <Grid x:Name="PageWelcome" Visibility="Collapsed" MinHeight="470">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+
+                            <StackPanel Grid.Row="0" VerticalAlignment="Top" Margin="0,75,0,0">
+                                <TextBlock Text="{loc:Loc E6ACA2E8BF8EE4BDBFE794A8E8A7A6E68EA7E4B8ADE5BF83}" Style="{StaticResource SectionTitle}" />
+                                <TextBlock Style="{StaticResource Desc}" Margin="0,-5,0,13" Text="{loc:Loc E5B8B8E9A9BBE5B18FE5B995E9A1B6E8BEB9EFBC8CE59091E4B88BE8BDBBE58892EFBC8CE5B8B8E794A8E68EA7E588B6E983BDE59CA8E6898BE8BEB9E38082}" />
+
+                                <!-- 核心手势示意：顶边横条 → 面板 -->
+                                <Border x:Name="WelcomeHero" CornerRadius="16" BorderThickness="1" Padding="20,16,20,16" Margin="0,0,0,12">
+                                    <Border.Background>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#FF16294A" Offset="0" />
+                                            <GradientStop Color="#FF192134" Offset="0.55" />
+                                            <GradientStop Color="#FF15171E" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Border.Background>
+                                    <Border.BorderBrush>
+                                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                                            <GradientStop Color="#66168BFF" Offset="0" />
+                                            <GradientStop Color="#26FFFFFF" Offset="0.5" />
+                                            <GradientStop Color="#14FFFFFF" Offset="1" />
+                                        </LinearGradientBrush>
+                                    </Border.BorderBrush>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="176" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- 顶边横条 + 下滑 + 小面板 -->
+                                        <Grid Grid.Column="0" Height="128" VerticalAlignment="Center">
+                                            <Border Height="1" Background="#40FFFFFF" VerticalAlignment="Top" Margin="0,10,0,0" />
+                                            <Border Width="112" Height="4" CornerRadius="2" VerticalAlignment="Top" HorizontalAlignment="Center" Margin="0,8.5,0,0">
+                                                <Border.Background>
+                                                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                                        <GradientStop Color="#805BC8FF" Offset="0" />
+                                                        <GradientStop Color="#FF2E9BFF" Offset="0.5" />
+                                                        <GradientStop Color="#805BC8FF" Offset="1" />
+                                                    </LinearGradientBrush>
+                                                </Border.Background>
+                                                <Border.Effect>
+                                                    <DropShadowEffect Color="#FF2E9BFF" BlurRadius="12" ShadowDepth="0" Opacity="0.9" />
+                                                </Border.Effect>
+                                            </Border>
+                                            <TextBlock Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="#FF8CCBFF" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,25,0,0" />
+                                            <TextBlock Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="#668CCBFF" HorizontalAlignment="Center" VerticalAlignment="Top" Margin="0,36,0,0" />
+                                            <Border Width="118" Height="62" CornerRadius="11" Background="#33FFFFFF" BorderBrush="#38FFFFFF" BorderThickness="1" VerticalAlignment="Bottom" HorizontalAlignment="Center" Margin="0,0,0,4">
+                                                <Border.Effect>
+                                                    <DropShadowEffect Color="#FF000000" BlurRadius="14" ShadowDepth="2" Opacity="0.35" />
+                                                </Border.Effect>
+                                                <UniformGrid Rows="2" Columns="4" Margin="8,8,8,6">
+                                                    <Border Width="17" Height="17" CornerRadius="5" Background="#4DFFFFFF" Margin="2" />
+                                                    <Border Width="17" Height="17" CornerRadius="5" Background="#4DFFFFFF" Margin="2" />
+                                                    <Border Width="17" Height="17" CornerRadius="5" Background="#4DFFFFFF" Margin="2" />
+                                                    <Border Width="17" Height="17" CornerRadius="5" Background="#4DFFFFFF" Margin="2" />
+                                                    <Border Width="17" Height="17" CornerRadius="5" Background="#33FFFFFF" Margin="2" />
+                                                    <Border Width="17" Height="17" CornerRadius="5" Background="#33FFFFFF" Margin="2" />
+                                                    <Border Width="17" Height="17" CornerRadius="5" Background="#33FFFFFF" Margin="2" />
+                                                    <Border Width="17" Height="17" CornerRadius="5" Background="#33FFFFFF" Margin="2" />
+                                                </UniformGrid>
+                                            </Border>
+                                        </Grid>
+
+                                        <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0">
+                                            <TextBlock Text="{loc:Loc E4BB8EE9A1B6E8BEB9E6A8AAE69DA1E4B88BE6BB91EFBC8CE68896E8BDBBE782B9E5AE83}" FontSize="16.5" FontWeight="SemiBold" Foreground="#FFFFFFFF" />
+                                            <TextBlock Text="{loc:Loc E99DA2E69DBFE4BB8EE6A8AAE69DA1E6ADA3E4B88BE696B9E68B89E587BAEFBC9BE782B9E99DA2E69DBFE5A496E4BBBBE6848FE4BD8DE7BDAEE694B6E8B5B7E38082}" FontSize="11.5" Foreground="#B8FFFFFF" TextWrapping="Wrap" LineHeight="18" Margin="0,6,0,0" />
+                                            <StackPanel Orientation="Horizontal" Margin="0,11,0,0">
+                                                <TextBlock Text="{loc:Loc E4B99FE58FAFE4BBA5E68C89}" FontSize="11.5" Foreground="#99FFFFFF" VerticalAlignment="Center" />
+                                                <Border CornerRadius="6" Background="#26FFFFFF" BorderBrush="#38FFFFFF" BorderThickness="1" Padding="7,2" Margin="5,0,5,0" VerticalAlignment="Center">
+                                                    <TextBlock Text="{loc:Loc E585A8E5B180E783ADE994AE}" FontSize="11" FontWeight="SemiBold" Foreground="#F2FFFFFF" />
+                                                </Border>
+                                                <TextBlock Text="{loc:Loc E68896E782B9}" FontSize="11.5" Foreground="#99FFFFFF" VerticalAlignment="Center" />
+                                                <Border CornerRadius="6" Background="#26FFFFFF" BorderBrush="#38FFFFFF" BorderThickness="1" Padding="7,2" Margin="5,0,5,0" VerticalAlignment="Center">
+                                                    <TextBlock Text="{loc:Loc E68998E79B98E59BBEE6A087}" FontSize="11" FontWeight="SemiBold" Foreground="#F2FFFFFF" />
+                                                </Border>
+                                                <TextBlock Text="{loc:Loc E68993E5BC80}" FontSize="11.5" Foreground="#99FFFFFF" VerticalAlignment="Center" />
+                                            </StackPanel>
+                                        </StackPanel>
+                                    </Grid>
+                                </Border>
+
+                                <!-- 完整说明：折叠区 -->
+                                <Button x:Name="WelcomeGuideToggle" Style="{StaticResource WelcomeGuideToggle}" Click="WelcomeGuideToggle_Click"
+                                        AutomationProperties.AutomationId="WelcomeGuideToggle" AutomationProperties.Name="{loc:Loc E4BDBFE794A8E8AFB4E6988E}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <Border Width="28" Height="28" CornerRadius="9" Background="#26168BFF" VerticalAlignment="Center">
+                                            <TextBlock Text="&#xE8FD;" FontFamily="Segoe MDL2 Assets" FontSize="13" Foreground="#FF8CCBFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                        </Border>
+                                        <StackPanel Grid.Column="1" Margin="10,0,10,0" VerticalAlignment="Center">
+                                            <TextBlock Text="{loc:Loc E4BDBFE794A8E8AFB4E6988E}" FontSize="13.5" FontWeight="SemiBold" Foreground="#FFFFFFFF" />
+                                            <TextBlock Text="{loc:Loc E68993E5BC80E4B88EE694B6E8B5B7E38081E6A8AAE69DA1E4B88EE585A8E5B18FE38081E59BBEE6A087E4B88EE688AAE59BBEE38081E99FB3E9878FE4B88EE8AEBEE5A487}" FontSize="11" Foreground="#99FFFFFF" Margin="0,2,0,0" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                                            <TextBlock x:Name="WelcomeGuideHint" Text="{loc:Loc E5B195E5BC80}" FontSize="11.5" Foreground="#B8FFFFFF" VerticalAlignment="Center" />
+                                            <TextBlock x:Name="WelcomeGuideChevron" Text="&#xE70D;" FontFamily="Segoe MDL2 Assets" FontSize="11" Foreground="#B8FFFFFF" VerticalAlignment="Center" Margin="6,1,0,0" />
+                                        </StackPanel>
+                                    </Grid>
+                                </Button>
+
+                                <StackPanel x:Name="WelcomeGuidePanel" Visibility="Collapsed" Margin="0,10,0,0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+        
+                                        <!-- 打开与收起 -->
+                                        <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource WelcomeCard}" Margin="0,0,6,12">
+                                            <StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Width="26" Height="26" CornerRadius="8" Background="#26168BFF">
+                                                        <TextBlock Text="&#xE8A7;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#FF8CCBFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                    </Border>
+                                                    <TextBlock Text="{loc:Loc E68993E5BC80E4B88EE694B6E8B5B7}" Style="{StaticResource WelcomeSection}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                                </StackPanel>
+                                                <Grid Style="{StaticResource WelcomeRow}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="44" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{loc:Loc E68993E5BC80}" Style="{StaticResource WelcomeLabel}" />
+                                                    <TextBlock Grid.Column="1" Text="{loc:Loc E9A1B6E8BEB9E6A8AAE69DA1E4B88BE6BB91E68896E8BDBBE782B9EFBC9BE4B99FE58FAFE68C89E887AAE5AE9AE4B989E79A84E585A8E5B180E783ADE994AEE68896E782B9E68998E79B98E59BBEE6A087E38082}" Style="{StaticResource WelcomeText}" />
+                                                </Grid>
+                                                <Grid Style="{StaticResource WelcomeRow}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="44" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{loc:Loc E694B6E8B5B7}" Style="{StaticResource WelcomeLabel}" />
+                                                    <TextBlock Grid.Column="1" Text="{loc:Loc E782B9E99DA2E69DBFE5A496E4BBBBE6848FE4BD8DE7BDAEEFBC9B0AE5AE8CE68890E6938DE4BD9CE5908EE887AAE58AA8E694B6E8B5B7E38082}" Style="{StaticResource WelcomeText}" />
+                                                </Grid>
+                                                <Grid Style="{StaticResource WelcomeRow}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="44" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{loc:Loc E4B88BE68B89}" Style="{StaticResource WelcomeLabel}" />
+                                                    <TextBlock Grid.Column="1" Text="{loc:Loc E9BB98E8AEA4E58FAAE59CA8E6A8AAE69DA1E5A484E4B88BE6BB91E68896E8BDBBE782B9EFBC9B0AE58FAFE59CA8E3808CE59FBAE7A180E8AEBEE7BDAEE3808DE694B9E4B8BAE585A8E5B180E4B88BE68B89E38082}" Style="{StaticResource WelcomeText}" />
+                                                </Grid>
+                                            </StackPanel>
+                                        </Border>
+        
+                                        <!-- 顶边横条 -->
+                                        <Border Grid.Row="0" Grid.Column="1" Style="{StaticResource WelcomeCard}" Margin="6,0,0,12">
+                                            <StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Width="26" Height="26" CornerRadius="8" Background="#26168BFF">
+                                                        <TextBlock Text="&#xE841;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#FF8CCBFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                    </Border>
+                                                    <TextBlock Text="{loc:Loc E9A1B6E8BEB9E6A8AAE69DA1}" Style="{StaticResource WelcomeSection}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                                </StackPanel>
+                                                <Grid Style="{StaticResource WelcomeRow}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="44" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{loc:Loc E68B96E58AA8}" Style="{StaticResource WelcomeLabel}" />
+                                                    <TextBlock Grid.Column="1" Text="{loc:Loc E782B9E5BA95E6A08FE59BBEE99289E8A7A3E99481E5908EE68B96E58AA8E6A8AAE69DA10AEFBC88E58FAFE8B7A8E698BEE7A4BAE599A8EFBC89EFBC8CE5868DE782B9E59BBEE99289E59BBAE5AE9AE38082}" Style="{StaticResource WelcomeText}" />
+                                                </Grid>
+                                                <Grid Style="{StaticResource WelcomeRow}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="44" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{loc:Loc E995BFE68C89}" Style="{StaticResource WelcomeLabel}" />
+                                                    <TextBlock Grid.Column="1" Text="{loc:Loc E68C89E4BD8FE6A8AAE69DA1E7BAA620302E3720E7A792EFBC9A0AE585A8E5B18FE688AAE59BBEE5B9B6E5A48DE588B6E588B0E589AAE8B4B4E69DBFE38082}" Style="{StaticResource WelcomeText}" />
+                                                </Grid>
+                                                <Grid Style="{StaticResource WelcomeRow}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="44" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{loc:Loc E585A8E5B18F}" Style="{StaticResource WelcomeLabel}" />
+                                                    <TextBlock Grid.Column="1" Text="{loc:Loc E59CA8E3808CE59FBAE7A180E8AEBEE7BDAEE3808DE5BC80E590AFE3808CE585A8E5B18FE697B6E99A90E8978FE68EA7E588B6E4B8ADE5BF83E3808DE5908EEFBC8CE5898DE58FB0E585A8E5B18FE697B6E887AAE58AA8E99A90E8978FE6A8AAE69DA1E5928CE99DA2E69DBFEFBC8CE98080E587BAE585A8E5B18FE681A2E5A48DEFBC9BE78BACE58DA0E585A8E5B18FE58FAFE883BDE58F97E7B3BBE7BB9FE99990E588B6E38082}" Style="{StaticResource WelcomeText}" />
+                                                </Grid>
+                                                <Grid Style="{StaticResource WelcomeRow}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="44" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{loc:Loc E5A496E8A782}" Style="{StaticResource WelcomeLabel}" />
+                                                    <TextBlock Grid.Column="1" Text="{loc:Loc E698BEE7A4BAE38081E9808FE6988EE5BAA6E38081E4BD8DE7BDAEE38081E7B297E7BB86E5928CE5AEBDE5BAA60AE59CA8E3808CE5A496E8A782E8AEBEE7BDAEE3808DE9878CE8B083E38082}" Style="{StaticResource WelcomeText}" />
+                                                </Grid>
+                                            </StackPanel>
+                                        </Border>
+        
+                                        <!-- 图标与布局 -->
+                                        <Border Grid.Row="1" Grid.Column="0" Style="{StaticResource WelcomeCard}" Margin="0,0,6,0">
+                                            <StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Width="26" Height="26" CornerRadius="8" Background="#26168BFF">
+                                                        <TextBlock Text="&#xE80A;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#FF8CCBFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                    </Border>
+                                                    <TextBlock Text="{loc:Loc E59BBEE6A087E4B88EE5B883E5B180}" Style="{StaticResource WelcomeSection}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                                </StackPanel>
+                                                <Grid Style="{StaticResource WelcomeRow}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="44" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{loc:Loc E69BB4E5A49A}" Style="{StaticResource WelcomeLabel}" />
+                                                    <TextBlock Grid.Column="1" Text="{loc:Loc E782B9E5BA95E6A08FE3808CE69BB4E5A49AE59BBEE6A087E3808DEFBC8C0AE5B195E5BC80E68896E694B6E8B5B7E7ACACE4B880E68E92E4B98BE5908EE79A84E59BBEE6A087E38082}" Style="{StaticResource WelcomeText}" />
+                                                </Grid>
+                                                <Grid Style="{StaticResource WelcomeRow}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="44" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{loc:Loc E695B4E79086}" Style="{StaticResource WelcomeLabel}" />
+                                                    <TextBlock Grid.Column="1" Text="{loc:Loc E5BA95E6A08FE9BDBFE8BDAE20E28692E3808CE8B083E695B4E59BBEE6A087E9A1BAE5BA8FE280A6E3808D0AE68B96E58AA8E68E92E5BA8FEFBC9BE58FB3E994AE202F20E995BFE68C89E58FAFE694B6E8B5B7E38082}" Style="{StaticResource WelcomeText}" />
+                                                </Grid>
+                                                <Grid Style="{StaticResource WelcomeRow}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="44" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{loc:Loc E5BFABE68DB7}" Style="{StaticResource WelcomeLabel}" />
+                                                    <TextBlock Grid.Column="1" Text="{loc:Loc E782B9E58FB3E4B88AE8A792202B20E5A49AE98089E6B7BBE58AA0E7A88BE5BA8FE38081E5BFABE68DB7E696B9E5BC8FE68896E69687E4BBB6EFBC8CE4B99FE58FAFE4BB8EE8B584E6BA90E7AEA1E79086E599A8E68B96E585A5E5A49AE4B8AAE9A1B9E79BAEEFBC9B0AE58FB3E994AE202B20E68993E5BC80E5BC80E5A78BE88F9CE58D95E3808CE7A88BE5BA8FE3808DE69687E4BBB6E5A4B9EFBC8CE58FB3E994AEE68896E995BFE68C89E58FAFE7A7BBE999A4E38082}" Style="{StaticResource WelcomeText}" />
+                                                </Grid>
+                                                <Grid Style="{StaticResource WelcomeRow}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="44" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{loc:Loc E7A381E8B4B4}" Style="{StaticResource WelcomeLabel}" />
+                                                    <TextBlock Grid.Column="1" Text="{loc:Loc E3808CE5A49CE997B4E6A8A1E5BC8FE3808DE3808CE58BBFE689B0E3808DE7AD89E5BFABE68DB7E5BC80E585B3E59CA8E3808CE69BB4E5A49AE59BBEE6A087E3808DE9878CEFBC9BE782B9E587BBE58887E68DA2EFBC8CE58FB3E994AEE58FAFE68993E5BC80E5AFB9E5BA94E79A842057696E646F777320E8AEBEE7BDAEE9A1B5E38082}" Style="{StaticResource WelcomeText}" />
+                                                </Grid>
+                                                <Grid Style="{StaticResource WelcomeRow}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="44" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{loc:Loc E688AAE59BBE}" Style="{StaticResource WelcomeLabel}" />
+                                                    <TextBlock Grid.Column="1" Text="{loc:Loc E782B9E3808CE688AAE59BBEE3808DE7A381E8B4B4E58FAFE58D95E587BBE7AA97E58FA3E68896E6A18CE99DA2E98089E4B8ADEFBC8CE68B96E58AA8E6A186E98089E58CBAE59F9FEFBC9BE782B9E5AFB9E58BBEE4BF9DE5AD98E38081E58F89E58FB7E98080E587BAEFBC8CE58CBAE59F9FE58FAFE68B96E58AA8E8B083E695B4E38082}" Style="{StaticResource WelcomeText}" />
+                                                </Grid>
+                                            </StackPanel>
+                                        </Border>
+        
+                                        <!-- 音量与设备 -->
+                                        <Border Grid.Row="1" Grid.Column="1" Style="{StaticResource WelcomeCard}" Margin="6,0,0,0">
+                                            <StackPanel>
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Border Width="26" Height="26" CornerRadius="8" Background="#26168BFF">
+                                                        <TextBlock Text="&#xE767;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#FF8CCBFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                                    </Border>
+                                                    <TextBlock Text="{loc:Loc E99FB3E9878FE4B88EE8AEBEE5A487}" Style="{StaticResource WelcomeSection}" VerticalAlignment="Center" Margin="8,0,0,0" />
+                                                </StackPanel>
+                                                <Grid Style="{StaticResource WelcomeRow}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="44" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{loc:Loc E99FB3E9878F}" Style="{StaticResource WelcomeLabel}" />
+                                                    <TextBlock Grid.Column="1" Text="{loc:Loc E5B7A6E7ABAFE68C89E992AEE99D99E99FB3E689ACE5A3B0E599A8EFBC8C0AE58FB3E7ABAFE99D99E99FB3E9BAA6E5858BE9A38EEFBC9BE68B96E58AA8E8B083E99FB3E9878FE38082}" Style="{StaticResource WelcomeText}" />
+                                                </Grid>
+                                                <Grid Style="{StaticResource WelcomeRow}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="44" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{loc:Loc E59088E68890E599A8}" Style="{StaticResource WelcomeLabel}" />
+                                                    <TextBlock Grid.Column="1" Text="{loc:Loc E782B9E99FB3E9878FE69DA1E58FB3E4BEA7E7AEADE5A4B4EFBC8CE68C89E5BA94E794A8E58D95E78BACE8B083E99FB3E9878FE68896E99D99E99FB3EFBC9B0AE3808CE588B7E696B0E3808DE69BB4E696B0E58897E8A1A8EFBC8CE3808CE585A8E983A8E99D99E99FB3E3808DE5868DE782B9E4B880E6ACA1E681A2E5A48DE59084E4BC9AE8AF9DE58E9FE78AB6E68081E38082}" Style="{StaticResource WelcomeText}" />
+                                                </Grid>
+                                                <Grid Style="{StaticResource WelcomeRow}">
+                                                    <Grid.ColumnDefinitions>
+                                                        <ColumnDefinition Width="44" />
+                                                        <ColumnDefinition Width="*" />
+                                                    </Grid.ColumnDefinitions>
+                                                    <TextBlock Text="{loc:Loc E8AEBEE5A487}" Style="{StaticResource WelcomeLabel}" />
+                                                    <TextBlock Grid.Column="1" Text="{loc:Loc E3808CE99FB3E9A291E8AEBEE5A487E3808DE7A381E8B4B4E58887E68DA20AE689ACE5A3B0E599A8E38081E880B3E69CBAE4B88EE9BAA6E5858BE9A38EE38082}" Style="{StaticResource WelcomeText}" />
+                                                </Grid>
+                                            </StackPanel>
+                                        </Border>
+                                    </Grid>
+                                </StackPanel>
+                            </StackPanel>
+
+                            <TextBlock Grid.Row="1" Text="{loc:Loc E69BB4E5A49AE98089E9A1B9E59CA8E5B7A6E4BEA7E59084E9A1B5EFBC9AE59FBAE7A180E8AEBEE7BDAE20C2B720E68C87E5AE9AE5BA94E794A820C2B720E5A496E8A782E8AEBEE7BDAE20C2B720E585B3E4BA8E}" FontSize="11" Foreground="#85FFFFFF"
+                                       HorizontalAlignment="Center" Margin="0,12,0,0" />
+                        </Grid>
+
+
+
+                        <!-- 基础设置 -->
+                        <StackPanel x:Name="PageBasic" Visibility="Collapsed">
+                            <TextBlock Text="{loc:Loc E59FBAE7A180E8AEBEE7BDAE}" Style="{StaticResource SectionTitle}" />
+
+                            <Border Style="{StaticResource Card}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,14,0">
+                                        <TextBlock Text="{loc:Loc E5BC80E69CBAE887AAE590AF}" Style="{StaticResource CardTitle}" />
+                                        <TextBlock Text="{loc:Loc E799BBE5BD952057696E646F777320E5908EE59CA8E68998E79B98E8BF90E8A18CEFBC8CE4B88DE5BCB9E587BAE99DA2E69DBFE38082}" Style="{StaticResource Desc}" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                    <CheckBox x:Name="StartupCheck" Grid.Column="1" Style="{StaticResource Toggle}" Click="StartupCheck_Click" />
+                                </Grid>
+                            </Border>
+
+                            <!-- 界面语言：跟随系统 / 简体中文 / English，保存后重启生效 -->
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="{loc:Loc E7958CE99DA2E8AFADE8A880}" Style="{StaticResource CardTitle}" />
+                                    <TextBlock Style="{StaticResource Desc}" Margin="0,3,0,8"
+                                               Text="{loc:Loc E98089E68BA9E68EA7E588B6E4B8ADE5BF83E7958CE99DA2E4BDBFE794A8E79A84E8AFADE8A880E38082E4BB85E68F90E4BE9BE7AE80E4BD93E4B8ADE69687E4B88E20456E676C697368EFBC9BE98089E68BA9E3808CE8B79FE99A8FE7B3BBE7BB9FE3808DE697B6EFBC8CE58FAAE69C89E7B3BBE7BB9FE7958CE99DA2E8AFADE8A880E4B8BAE7AE80E4BD93E4B8ADE69687EFBC887A682D434E202F207A682D48616E73EFBC89E6898DE4BDBFE794A8E4B8ADE69687EFBC8CE585B6E4BB96E8AFADE8A880EFBC88E590ABE7B981E4BD93E4B8ADE69687EFBC89E4BDBFE794A820456E676C697368E38082E69BB4E694B9E5908EE8AFB7E9878DE590AFE8A7A6E68EA7E4B8ADE5BF83E7949FE69588E38082}" />
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton x:Name="LangSystem" Style="{StaticResource Segment}" GroupName="lang" Content="{loc:Loc E8B79FE99A8FE7B3BBE7BB9F}" Checked="Language_Checked" />
+                                        <RadioButton x:Name="LangZh" Style="{StaticResource Segment}" GroupName="lang" Content="{loc:Loc E7AE80E4BD93E4B8ADE69687}" Checked="Language_Checked" />
+                                        <RadioButton x:Name="LangEn" Style="{StaticResource Segment}" GroupName="lang" Content="English" Checked="Language_Checked" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="{loc:Loc E9A1B6E8BEB9E4B88BE68B89E696B9E5BC8F}" Style="{StaticResource CardTitle}" />
+                                    <TextBlock Style="{StaticResource Desc}" Margin="0,3,0,8"
+                                               Text="{loc:Loc E799BDE69DA1E4B88BE68B89EFBC9AE58FAAE59CA8E9A1B6E8BEB9E6A8AAE69DA1E68980E59CA8E79A84E58CBAE59F9FE59091E4B88BE6BB91E58AA8E68896E8BDBBE782B9E6898DE594A4E587BAE99DA2E69DBFEFBC8CE4B88DE5B9B2E689B0E585B6E4BB96E7AA97E58FA3E79A84E9A1B6E983A8E8BEB9E7BC98E38082E585A8E5B180E4B88BE68B89EFBC9AE4BB8EE5B18FE5B995E9A1B6E8BEB9E4BBBBE6848FE4BD8DE7BDAEE59091E4B88BE6BB91E58AA8E983BDE883BDE594A4E587BAE99DA2E69DBFE38082E6A8AAE69DA1E79A84E4BD8DE7BDAEE5928CE5AEBDE5BAA6E59CA8E2809CE5A496E8A782E8AEBEE7BDAEE2809DE9878CE8B083EFBC9BE585A8E5B180E5BFABE68DB7E994AEEFBC88E59CA8E4B88BE696B9E3808CE585A8E5B180E5BFABE68DB7E994AEE3808DE4B8ADE8AEBEE7BDAEEFBC89E59CA8E4B8A4E7A78DE696B9E5BC8FE4B88BE983BDE58FAFE794A8E38082}" />
+                                    <StackPanel Orientation="Horizontal">
+                                        <RadioButton x:Name="PullHandle" Style="{StaticResource Segment}" GroupName="pull" Content="{loc:Loc E799BDE69DA1E4B88BE68B89}" Checked="Pull_Checked" />
+                                        <RadioButton x:Name="PullGlobal" Style="{StaticResource Segment}" GroupName="pull" Content="{loc:Loc E585A8E5B180E4B88BE68B89}" Checked="Pull_Checked" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+
+                            <!-- 防误触（原「防误触」页合并到这里，范围说明并入开关下方的说明） -->
+                            <Border Style="{StaticResource Card}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,14,0">
+                                        <TextBlock Text="{loc:Loc E5B18FE894BDE8A7A6E691B8E8AFAFE782B9E585B3E997ADE68C89E992AE}" Style="{StaticResource CardTitle}" />
+                                        <TextBlock Style="{StaticResource Desc}" Margin="0,3,0,0"
+                                                   Text="{loc:Loc E6898BE68C87E68896E8A7A6E68EA7E7AC94E782B9E4B88DE588B0E69C80E5A4A7E58C96E38081E585A8E5B18FE38081E58FB3E4B88AE8A792E8B4B4E99DA0E7AA97E58FA3E79A84E585B3E997ADE68C89E992AEEFBC8CE981BFE5858DE8AFAFE585B3E8BDAFE4BBB6E38082E58FAAE4BF9DE68AA4E5898DE58FB0E79A84E69C80E5A4A7E58C96202F20E585A8E5B18F202F20E58FB3E4B88AE8A792E8B4B4E99DA0E7AA97E58FA3EFBC8CE699AEE9809AE5B08FE7AA97E58FA3E4B88DE58F97E5BDB1E5938DEFBC9BE789A9E79086E9BCA0E6A087E5A78BE7BB88E58FAFE4BBA5E6ADA3E5B8B8E585B3E997ADE7AA97E58FA3EFBC8CE4B99FE4B88DE5B18FE894BD20416C742B4634E38081E4BBBBE58AA1E6A08FE58FB3E994AEE585B3E997ADE38081E7B3BBE7BB9FE88F9CE58D95E7AD89E696B9E5BC8FE38082}" />
+                                    </StackPanel>
+                                    <CheckBox x:Name="GuardCheck" Grid.Column="1" Style="{StaticResource Toggle}" VerticalAlignment="Top" Margin="0,2,0,0" Click="GuardCheck_Click" />
+                                </Grid>
+                            </Border>
+
+                            <!-- 截图：长按横条截图 / 截图后的图标提示 / 系统通知 -->
+                            <Border Style="{StaticResource Card}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,14,0">
+                                        <TextBlock Text="{loc:Loc E995BFE68C89E6A8AAE69DA1E585A8E5B18FE688AAE59BBE}" Style="{StaticResource CardTitle}" />
+                                        <TextBlock Style="{StaticResource Desc}" Margin="0,3,0,0"
+                                                   Text="{loc:Loc E68C89E4BD8FE5B18FE5B995E9A1B6E8BEB9E79A84E6A8AAE69DA1E7BAA620302E3720E7A792E79BB4E68EA5E585A8E5B18FE688AAE59BBEEFBC8CE4BF9DE5AD98E588B0E3808CE59BBEE789875C53637265656E73686F7473E3808DE5B9B6E5A48DE588B6E588B0E589AAE8B4B4E69DBFE38082E585B3E997ADE5908EE995BFE68C89E6A8AAE69DA1E4B88DE5868DE688AAE59BBEEFBC88E7A381E8B4B4E9878CE79A84E585A8E5B18FE688AAE59BBEE4BB8DE58FAFE794A8EFBC89E38082}" />
+                                    </StackPanel>
+                                    <CheckBox x:Name="LongPressShotCheck" Grid.Column="1" Style="{StaticResource Toggle}" VerticalAlignment="Top" Margin="0,2,0,0" Click="LongPressShot_Click" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,14,0">
+                                        <TextBlock Text="{loc:Loc E688AAE59BBEE5908EE5BCB9E587BAE59BBEE6A087E68F90E7A4BA}" Style="{StaticResource CardTitle}" />
+                                        <TextBlock Style="{StaticResource Desc}" Margin="0,3,0,0"
+                                                   Text="{loc:Loc E995BFE68C89E6A8AAE69DA1E688AAE5B18FE5AE8CE68890E5908EEFBC8CE59CA8E6A8AAE69DA1E4BD8DE7BDAEE5BCB9E587BAE585A8E5B18FE688AAE59BBEE59BBEE6A087E5819CE79599E7BAA6203120E7A792E38082E585B3E997ADE5908EE688AAE5B18FE68890E58A9FE4B88DE5868DE5BCB9E587BAE59BBEE6A087EFBC9BE99C80E58588E5BC80E590AFE3808CE995BFE68C89E6A8AAE69DA1E585A8E5B18FE688AAE59BBEE3808DE38082}" />
+                                    </StackPanel>
+                                    <CheckBox x:Name="ShotBadgeCheck" Grid.Column="1" Style="{StaticResource Toggle}" VerticalAlignment="Top" Margin="0,2,0,0" Click="ShotBadge_Click" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,14,0">
+                                        <TextBlock Text="{loc:Loc E7B3BBE7BB9FE9809AE79FA5E68F90E7A4BA}" Style="{StaticResource CardTitle}" />
+                                        <TextBlock Style="{StaticResource Desc}" Margin="0,3,0,0"
+                                                   Text="{loc:Loc E688AAE59BBEEFBC88E590ABE58CBAE59F9F202F20E7AA97E58FA3E688AAE59BBEEFBC89E4BF9DE5AD98E68890E58A9FE68896E5A4B1E8B4A5E697B6EFBC8CE794A82057696E646F777320E7B3BBE7BB9FE9809AE79FA5EFBC88E68998E79B98E6B094E6B3A1EFBC89E68F90E98692E38082E585B3E997ADE5908EE4B88DE5868DE5BCB9E587BAE7B3BBE7BB9FE9809AE79FA5E38082}" />
+                                    </StackPanel>
+                                    <CheckBox x:Name="ShotNotifyCheck" Grid.Column="1" Style="{StaticResource Toggle}" VerticalAlignment="Top" Margin="0,2,0,0" Click="ShotNotify_Click" />
+                                </Grid>
+                            </Border>
+
+                            <!-- 全屏时隐藏控制中心：前台全屏窗口出现时自动让开，退出后恢复 -->
+                            <Border Style="{StaticResource Card}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,14,0">
+                                        <TextBlock Text="{loc:Loc E585A8E5B18FE697B6E99A90E8978FE68EA7E588B6E4B8ADE5BF83}" Style="{StaticResource CardTitle}" />
+                                        <TextBlock Style="{StaticResource Desc}" Margin="0,3,0,0"
+                                                   Text="{loc:Loc E68993E5BC80E5908EEFBC8CE5898DE58FB0E587BAE78EB0E585A8E5B18FE7AA97E58FA3EFBC88E6B8B8E6888FE38081E8A786E9A291E38081E6BC94E7A4BAE7AD89EFBC89E697B6E887AAE58AA8E99A90E8978FE9A1B6E8BEB9E6A8AAE69DA1E5928CE68EA7E588B6E4B8ADE5BF83E99DA2E69DBFEFBC8CE98080E587BAE585A8E5B18FE5908EE887AAE58AA8E681A2E5A48DE38082E6B3A8E6848FEFBC9AE78BACE58DA0E585A8E5B18FEFBC88E78BACE4BAABE698BEE7A4BAE6A8A1E5BC8FEFBC89E58F972057696E646F777320E99990E588B6EFBC8CE6A8AAE69DA1E58FAFE883BDE4BB8DE698BEE7A4BAE59CA8E69C80E4B88AE5B182E38082E9BB98E8AEA4E585B3E997ADEFBC9BE585B3E997ADE697B6E6A8AAE69DA1E4BF9DE68C81E7BDAEE9A1B6EFBC8CE585A8E5B18FE4B88BE4BB8DE58FAFE995BFE68C89E688AAE59BBEE38082}" />
+                                    </StackPanel>
+                                    <CheckBox x:Name="HideFullscreenCheck" Grid.Column="1" Style="{StaticResource Toggle}" VerticalAlignment="Top" Margin="0,2,0,0" Click="HideFullscreen_Click" />
+                                </Grid>
+                            </Border>
+
+                            <!-- 全局快捷键：三个动作默认不绑定，点击录制框后直接按组合键 -->
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="{loc:Loc E585A8E5B180E5BFABE68DB7E994AE}" Style="{StaticResource CardTitle}" />
+                                    <TextBlock Style="{StaticResource Desc}" Margin="0,3,0,10"
+                                               Text="{loc:Loc E9BB98E8AEA4E4B88DE7BB91E5AE9AE4BBBBE4BD95E5BFABE68DB7E994AEE38082E782B9E587BBE5BD95E588B6E6A186E5908EE79BB4E68EA5E68C89E4B88BE683B3E8A681E79A84E7BB84E59088E994AEEFBC88E99C80E887B3E5B091E4B880E4B8AAE4BFAEE9A5B0E994AE204374726C202F20416C74202F205368696674202F2057696EEFBC8CE68896E4BDBFE794A8204631E28093463234EFBC89EFBC9BE58FB3E994AEE5BD95E588B6E6A186E68896E782B9E587BBE3808CE6B885E999A4E3808DE58FAFE58F96E6B688E7BB91E5AE9AE38082E8AEBEE7BDAEE697B6E4BC9AE6A380E6B58BE7B3BBE7BB9FE58DA0E794A8E38081E585B6E4BB96E7A88BE5BA8FE58DA0E794A8E4BBA5E58F8AE4B889E4B8AAE58AA8E4BD9CE4B98BE997B4E698AFE590A6E586B2E7AA81E38082E5BC80E69CBAE887AAE590AFE5908EE5908CE6A0B7E7949FE69588E38082}" />
+                                    <Grid Margin="0,0,0,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="96" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{loc:Loc E594A4E587BAE99DA2E69DBF}" Style="{StaticResource Desc}" Foreground="#D9FFFFFF" VerticalAlignment="Center" />
+                                        <Button x:Name="HotkeyShowButton" Grid.Column="1" Style="{StaticResource HotkeyRecorder}" Tag="ShowPanel"
+                                                Click="HotkeyRecord_Click" PreviewMouseRightButtonUp="HotkeyClear_RightClick"
+                                                ToolTip="{loc:Loc E782B9E587BBE5908EE68C89E4B88BE7BB84E59088E994AEEFBC9BE58FB3E994AEE6B885E999A4}" AutomationProperties.AutomationId="HotkeyShowButton" />
+                                        <Button Grid.Column="2" Style="{StaticResource MiniPill}" Content="{loc:Loc E6B885E999A4}" Tag="ShowPanel" Click="HotkeyClear_Click"
+                                                AutomationProperties.AutomationId="HotkeyShowClear" />
+                                    </Grid>
+                                    <TextBlock x:Name="HotkeyShowStatus" Style="{StaticResource Desc}" Margin="96,0,0,8" TextWrapping="Wrap" Visibility="Collapsed" />
+
+                                    <Grid Margin="0,0,0,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="96" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{loc:Loc E689ACE5A3B0E599A8E99D99E99FB3}" Style="{StaticResource Desc}" Foreground="#D9FFFFFF" VerticalAlignment="Center" />
+                                        <Button x:Name="HotkeySpeakersButton" Grid.Column="1" Style="{StaticResource HotkeyRecorder}" Tag="MuteSpeakers"
+                                                Click="HotkeyRecord_Click" PreviewMouseRightButtonUp="HotkeyClear_RightClick"
+                                                ToolTip="{loc:Loc E782B9E587BBE5908EE68C89E4B88BE7BB84E59088E994AEEFBC9BE58FB3E994AEE6B885E999A4}" AutomationProperties.AutomationId="HotkeySpeakersButton" />
+                                        <Button Grid.Column="2" Style="{StaticResource MiniPill}" Content="{loc:Loc E6B885E999A4}" Tag="MuteSpeakers" Click="HotkeyClear_Click"
+                                                AutomationProperties.AutomationId="HotkeySpeakersClear" />
+                                    </Grid>
+                                    <TextBlock x:Name="HotkeySpeakersStatus" Style="{StaticResource Desc}" Margin="96,0,0,8" TextWrapping="Wrap" Visibility="Collapsed" />
+
+                                    <Grid Margin="0,0,0,4">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="96" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{loc:Loc E9BAA6E5858BE9A38EE99D99E99FB3}" Style="{StaticResource Desc}" Foreground="#D9FFFFFF" VerticalAlignment="Center" />
+                                        <Button x:Name="HotkeyMicButton" Grid.Column="1" Style="{StaticResource HotkeyRecorder}" Tag="MuteMic"
+                                                Click="HotkeyRecord_Click" PreviewMouseRightButtonUp="HotkeyClear_RightClick"
+                                                ToolTip="{loc:Loc E782B9E587BBE5908EE68C89E4B88BE7BB84E59088E994AEEFBC9BE58FB3E994AEE6B885E999A4}" AutomationProperties.AutomationId="HotkeyMicButton" />
+                                        <Button Grid.Column="2" Style="{StaticResource MiniPill}" Content="{loc:Loc E6B885E999A4}" Tag="MuteMic" Click="HotkeyClear_Click"
+                                                AutomationProperties.AutomationId="HotkeyMicClear" />
+                                    </Grid>
+                                    <TextBlock x:Name="HotkeyMicStatus" Style="{StaticResource Desc}" Margin="96,0,0,8" TextWrapping="Wrap" Visibility="Collapsed" />
+                                </StackPanel>
+                            </Border>
+
+                        </StackPanel>
+
+                        <!-- 指定应用（独立页面，位于基础设置和外观设置之间） -->
+                        <StackPanel x:Name="PageApps" Visibility="Collapsed">
+                            <TextBlock Text="{loc:Loc E68C87E5AE9AE5BA94E794A8}" Style="{StaticResource SectionTitle}" />
+                            <!-- 指定应用：部分系统磁贴偶尔点击没反应时，可改为启动指定的程序 / 快捷方式 -->
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="{loc:Loc E887AAE5AE9AE4B989E590AFE58AA8E7A88BE5BA8F}" Style="{StaticResource CardTitle}" />
+                                    <TextBlock Style="{StaticResource Desc}" Margin="0,3,0,10"
+                                               Text="{loc:Loc E69C89E4BA9BE7B3BBE7BB9FE7A381E8B4B4EFBC88E5A682E688AAE59BBEE38081E79BB8E69CBAE38081E785A7E78987E38081E8AEBEE7BDAEE38081E4BBBBE58AA1E7AEA1E79086EFBC89E581B6E5B094E782B9E4BA86E6B2A1E58F8DE5BA94EFBC8CE58FAFE4BBA5E59CA8E8BF99E9878CE68C87E5AE9AE694B9E4B8BAE590AFE58AA8E593AAE4B8AAE7A88BE5BA8FE68896E5BFABE68DB7E696B9E5BC8FEFBC88E4B99FE58FAFE4BBA5E79BB4E68EA5E5A1ABE585A52065786520E8B7AFE5BE84E68896E58D8FE8AEAEEFBC89EFBC9BE79599E7A9BAE58899E4BDBFE794A8E7B3BBE7BB9FE887AAE5B8A6E696B9E5BC8FE38082E688AAE59BBEE7A381E8B4B4E79599E7A9BAE697B6E4B8BAE58CBAE59F9F202F20E7AA97E58FA3E688AAE59BBEEFBC8CE5A1ABE58699E5908EE4BC98E58588E590AFE58AA8E68C87E5AE9AE5BA94E794A8E38082}" />
+
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="58" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{loc:Loc E688AAE59BBE}" Style="{StaticResource Desc}" Foreground="#D9FFFFFF" VerticalAlignment="Center" />
+                                        <TextBox x:Name="ScreenshotAppBox" Grid.Column="1" Style="{StaticResource Input}" Tag="ScreenshotButton" TextChanged="TileAppBox_TextChanged" ToolTip="{loc:Loc E79599E7A9BA203D20E4BDBFE794A8E7B3BBE7BB9FE9BB98E8AEA4EFBC9BE782B9E58FB3E4BEA7E2809CE6B58FE8A788E280A6E2809DE98089E68BA9E7A88BE5BA8F}" />
+                                        <Button Grid.Column="2" Content="{loc:Loc E6B58FE8A788E280A6}" Style="{StaticResource MiniPill}" Tag="ScreenshotButton" Click="TileAppBrowse_Click" />
+                                        <Button Grid.Column="3" Content="{loc:Loc E6B885E999A4}" Style="{StaticResource MiniPill}" Tag="ScreenshotButton" Click="TileAppClear_Click" />
+                                    </Grid>
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="58" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{loc:Loc E8AEA1E7AE97E599A8}" Style="{StaticResource Desc}" Foreground="#D9FFFFFF" VerticalAlignment="Center" />
+                                        <TextBox x:Name="CalcAppBox" Grid.Column="1" Style="{StaticResource Input}" Tag="CalcButton" TextChanged="TileAppBox_TextChanged" ToolTip="{loc:Loc E79599E7A9BA203D20E4BDBFE794A8E7B3BBE7BB9FE9BB98E8AEA4EFBC9BE782B9E58FB3E4BEA7E2809CE6B58FE8A788E280A6E2809DE98089E68BA9E7A88BE5BA8F}" />
+                                        <Button Grid.Column="2" Content="{loc:Loc E6B58FE8A788E280A6}" Style="{StaticResource MiniPill}" Tag="CalcButton" Click="TileAppBrowse_Click" />
+                                        <Button Grid.Column="3" Content="{loc:Loc E6B885E999A4}" Style="{StaticResource MiniPill}" Tag="CalcButton" Click="TileAppClear_Click" />
+                                    </Grid>
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="58" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{loc:Loc E79BB8E69CBA}" Style="{StaticResource Desc}" Foreground="#D9FFFFFF" VerticalAlignment="Center" />
+                                        <TextBox x:Name="CameraAppBox" Grid.Column="1" Style="{StaticResource Input}" Tag="CameraButton" TextChanged="TileAppBox_TextChanged" ToolTip="{loc:Loc E79599E7A9BA203D20E4BDBFE794A8E7B3BBE7BB9FE9BB98E8AEA4EFBC9BE782B9E58FB3E4BEA7E2809CE6B58FE8A788E280A6E2809DE98089E68BA9E7A88BE5BA8F}" />
+                                        <Button Grid.Column="2" Content="{loc:Loc E6B58FE8A788E280A6}" Style="{StaticResource MiniPill}" Tag="CameraButton" Click="TileAppBrowse_Click" />
+                                        <Button Grid.Column="3" Content="{loc:Loc E6B885E999A4}" Style="{StaticResource MiniPill}" Tag="CameraButton" Click="TileAppClear_Click" />
+                                    </Grid>
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="58" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{loc:Loc E785A7E78987}" Style="{StaticResource Desc}" Foreground="#D9FFFFFF" VerticalAlignment="Center" />
+                                        <TextBox x:Name="PhotosAppBox" Grid.Column="1" Style="{StaticResource Input}" Tag="PhotosButton" TextChanged="TileAppBox_TextChanged" ToolTip="{loc:Loc E79599E7A9BA203D20E4BDBFE794A8E7B3BBE7BB9FE9BB98E8AEA4EFBC9BE782B9E58FB3E4BEA7E2809CE6B58FE8A788E280A6E2809DE98089E68BA9E7A88BE5BA8F}" />
+                                        <Button Grid.Column="2" Content="{loc:Loc E6B58FE8A788E280A6}" Style="{StaticResource MiniPill}" Tag="PhotosButton" Click="TileAppBrowse_Click" />
+                                        <Button Grid.Column="3" Content="{loc:Loc E6B885E999A4}" Style="{StaticResource MiniPill}" Tag="PhotosButton" Click="TileAppClear_Click" />
+                                    </Grid>
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="58" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{loc:Loc E694BEE5A4A7E9959C}" Style="{StaticResource Desc}" Foreground="#D9FFFFFF" VerticalAlignment="Center" />
+                                        <TextBox x:Name="MagnifierAppBox" Grid.Column="1" Style="{StaticResource Input}" Tag="MagnifierButton" TextChanged="TileAppBox_TextChanged" ToolTip="{loc:Loc E79599E7A9BA203D20E4BDBFE794A8E7B3BBE7BB9FE9BB98E8AEA4EFBC9BE782B9E58FB3E4BEA7E2809CE6B58FE8A788E280A6E2809DE98089E68BA9E7A88BE5BA8F}" />
+                                        <Button Grid.Column="2" Content="{loc:Loc E6B58FE8A788E280A6}" Style="{StaticResource MiniPill}" Tag="MagnifierButton" Click="TileAppBrowse_Click" />
+                                        <Button Grid.Column="3" Content="{loc:Loc E6B885E999A4}" Style="{StaticResource MiniPill}" Tag="MagnifierButton" Click="TileAppClear_Click" />
+                                    </Grid>
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="58" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{loc:Loc E68EA7E588B6E99DA2E69DBF}" Style="{StaticResource Desc}" Foreground="#D9FFFFFF" VerticalAlignment="Center" />
+                                        <TextBox x:Name="ControlPanelAppBox" Grid.Column="1" Style="{StaticResource Input}" Tag="ControlPanelButton" TextChanged="TileAppBox_TextChanged" ToolTip="{loc:Loc E79599E7A9BA203D20E4BDBFE794A8E7B3BBE7BB9FE9BB98E8AEA4EFBC9BE782B9E58FB3E4BEA7E2809CE6B58FE8A788E280A6E2809DE98089E68BA9E7A88BE5BA8F}" />
+                                        <Button Grid.Column="2" Content="{loc:Loc E6B58FE8A788E280A6}" Style="{StaticResource MiniPill}" Tag="ControlPanelButton" Click="TileAppBrowse_Click" />
+                                        <Button Grid.Column="3" Content="{loc:Loc E6B885E999A4}" Style="{StaticResource MiniPill}" Tag="ControlPanelButton" Click="TileAppClear_Click" />
+                                    </Grid>
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="58" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{loc:Loc E7BB88E7ABAF}" Style="{StaticResource Desc}" Foreground="#D9FFFFFF" VerticalAlignment="Center" />
+                                        <TextBox x:Name="TerminalAppBox" Grid.Column="1" Style="{StaticResource Input}" Tag="TerminalButton" TextChanged="TileAppBox_TextChanged" ToolTip="{loc:Loc E79599E7A9BA203D20E4BDBFE794A8E7B3BBE7BB9FE9BB98E8AEA4EFBC9BE782B9E58FB3E4BEA7E2809CE6B58FE8A788E280A6E2809DE98089E68BA9E7A88BE5BA8F}" />
+                                        <Button Grid.Column="2" Content="{loc:Loc E6B58FE8A788E280A6}" Style="{StaticResource MiniPill}" Tag="TerminalButton" Click="TileAppBrowse_Click" />
+                                        <Button Grid.Column="3" Content="{loc:Loc E6B885E999A4}" Style="{StaticResource MiniPill}" Tag="TerminalButton" Click="TileAppClear_Click" />
+                                    </Grid>
+                                    <Grid Margin="0,0,0,6">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="58" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{loc:Loc E4BBBBE58AA1E7AEA1E79086}" Style="{StaticResource Desc}" Foreground="#D9FFFFFF" VerticalAlignment="Center" />
+                                        <TextBox x:Name="TaskManagerAppBox" Grid.Column="1" Style="{StaticResource Input}" Tag="TaskManagerButton" TextChanged="TileAppBox_TextChanged" ToolTip="{loc:Loc E79599E7A9BA203D20E4BDBFE794A8E7B3BBE7BB9FE9BB98E8AEA4EFBC9BE782B9E58FB3E4BEA7E2809CE6B58FE8A788E280A6E2809DE98089E68BA9E7A88BE5BA8F}" />
+                                        <Button Grid.Column="2" Content="{loc:Loc E6B58FE8A788E280A6}" Style="{StaticResource MiniPill}" Tag="TaskManagerButton" Click="TileAppBrowse_Click" />
+                                        <Button Grid.Column="3" Content="{loc:Loc E6B885E999A4}" Style="{StaticResource MiniPill}" Tag="TaskManagerButton" Click="TileAppClear_Click" />
+                                    </Grid>
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="58" />
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock Text="{loc:Loc E8AEBEE7BDAE}" Style="{StaticResource Desc}" Foreground="#D9FFFFFF" VerticalAlignment="Center" />
+                                        <TextBox x:Name="SettingsAppBox" Grid.Column="1" Style="{StaticResource Input}" Tag="SettingsButton" TextChanged="TileAppBox_TextChanged" ToolTip="{loc:Loc E79599E7A9BA203D20E4BDBFE794A8E7B3BBE7BB9FE9BB98E8AEA4EFBC9BE782B9E58FB3E4BEA7E2809CE6B58FE8A788E280A6E2809DE98089E68BA9E7A88BE5BA8F}" />
+                                        <Button Grid.Column="2" Content="{loc:Loc E6B58FE8A788E280A6}" Style="{StaticResource MiniPill}" Tag="SettingsButton" Click="TileAppBrowse_Click" />
+                                        <Button Grid.Column="3" Content="{loc:Loc E6B885E999A4}" Style="{StaticResource MiniPill}" Tag="SettingsButton" Click="TileAppClear_Click" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- 外观设置 -->
+                        <StackPanel x:Name="PageAppearance" Visibility="Collapsed">
+                            <TextBlock Text="{loc:Loc E5A496E8A782E8AEBEE7BDAE}" Style="{StaticResource SectionTitle}" />
+                            <Border Style="{StaticResource Card}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,14,0">
+                                        <TextBlock Text="{loc:Loc E698BEE7A4BAE9A1B6E8BEB9E6A8AAE69DA1}" Style="{StaticResource CardTitle}" />
+                                        <TextBlock Text="{loc:Loc E58FAAE68EA7E588B6E982A3E69DA1E68F90E7A4BAE7BABFE698BEE4B88DE698BEE7A4BAE38082E585B3E68E89E5908EE9A1B6E8BEB9E4B88BE68B89E6898BE58ABFE785A7E5B8B8E58FAFE794A8EFBC88E59CA8E6A8AAE69DA1E68980E59CA8E79A84E9A1B6E8BEB9E4BD8DE7BDAEE59091E4B88BE68B89E58DB3E58FAFE594A4E587BAEFBC89EFBC8CE4B99FE58FAFE794A8E887AAE5AE9AE4B989E79A84E585A8E5B180E783ADE994AEE68896E68998E79B98E68993E5BC80E38082}" Style="{StaticResource Desc}" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                    <CheckBox x:Name="HandleEnabledCheck" Grid.Column="1" Style="{StaticResource Toggle}" Click="HandleEnabled_Click" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="{loc:Loc E6A8AAE69DA1E9808FE6988EE5BAA6}" Style="{StaticResource CardTitle}" />
+                                    <TextBlock Text="{loc:Loc E7BB86E7BABFE79A84E58FAFE8A781E7A88BE5BAA6EFBC8CE9BB98E8AEA420333525E38082}" Style="{StaticResource Desc}" Margin="0,3,0,6" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="46" />
+                                        </Grid.ColumnDefinitions>
+                                        <Slider x:Name="OpacitySlider" Style="{StaticResource ThinSlider}" Minimum="10" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                ValueChanged="OpacitySlider_ValueChanged" />
+                                        <TextBlock x:Name="OpacityValue" Grid.Column="1" Text="35%" FontSize="13" FontWeight="SemiBold"
+                                                   Foreground="#FFFFFFFF" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    <StackPanel Margin="0,0,14,0">
+                                        <TextBlock Text="{loc:Loc E698BEE7A4BAE59BBEE6A087E5908DE7A7B0}" Style="{StaticResource CardTitle}" />
+                                        <TextBlock Text="{loc:Loc E6AF8FE4B8AAE59BBEE6A087E4B88BE99DA2E698BEE7A4BAE5AE83E79A84E5908DE5AD97EFBC8CE8A7A6E691B8E697B6E4B88DE794A8E99DA0E78C9CE38082E585B3E68E89E5908EE59BBEE6A087E69BB4E7B4A7E58791E38082}" Style="{StaticResource Desc}" Margin="0,3,0,0" />
+                                    </StackPanel>
+                                    <CheckBox x:Name="CaptionsCheck" Grid.Column="1" Style="{StaticResource Toggle}" Click="Captions_Click" />
+                                </Grid>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="{loc:Loc E6A8AAE69DA1E4BD8DE7BDAE}" Style="{StaticResource CardTitle}" />
+                                    <TextBlock x:Name="PositionDesc" Text="{loc:Loc E6A8AAE69DA1E5928CE99DA2E69DBFE6B2BFE5BD93E5898DE698BEE7A4BAE599A8E79A84E9A1B6E8BEB9E5B7A6E58FB3E7A7BBE58AA8EFBC9A302520E99DA0E5B7A6EFBC8C35302520E5B185E4B8ADEFBC8C3130302520E99DA0E58FB3E38082E683B3E79BB4E68EA5E68B96E58AA8EFBC9AE59CA8E99DA2E69DBFE5BA95E6A08FE782B9E59C86E5BDA2E59BBEE99289E58F96E6B688E59BBAE5AE9AEFBC88E8939DE889B2E59BBEE99289203D20E5B7B2E59BBAE5AE9AEFBC8CE6B7B1E889B2E59BBEE99289203D20E69CAAE59BBAE5AE9AEFBC89EFBC8CE5868DE68C89E4BD8FE9A1B6E8BEB9E6A8AAE69DA1E68B96E58AA8EFBC88E58FAFE8B7A8E698BEE7A4BAE599A8EFBC89EFBC8CE8B083E5A5BDE5908EE782B9E59BBEE99289E99481E5AE9AE38082}" Style="{StaticResource Desc}" Margin="0,3,0,6" />
+                                    <Grid x:Name="PositionGrid">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="46" />
+                                        </Grid.ColumnDefinitions>
+                                        <Slider x:Name="PositionSlider" Style="{StaticResource ThinSlider}" Minimum="0" Maximum="100" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                ValueChanged="PositionSlider_ValueChanged" />
+                                        <TextBlock x:Name="PositionValue" Grid.Column="1" Text="0%" FontSize="13" FontWeight="SemiBold"
+                                                   Foreground="#FFFFFFFF" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="{loc:Loc E6A8AAE69DA1E7B297E7BB86}" Style="{StaticResource CardTitle}" />
+                                    <Grid Margin="0,6,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="46" />
+                                        </Grid.ColumnDefinitions>
+                                        <Slider x:Name="ThicknessSlider" Style="{StaticResource ThinSlider}" Minimum="2" Maximum="8" TickFrequency="1" IsSnapToTickEnabled="True"
+                                                ValueChanged="ThicknessSlider_ValueChanged" />
+                                        <TextBlock x:Name="ThicknessValue" Grid.Column="1" Text="3" FontSize="13" FontWeight="SemiBold"
+                                                   Foreground="#FFFFFFFF" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="{loc:Loc E6A8AAE69DA1E5AEBDE5BAA6}" Style="{StaticResource CardTitle}" />
+                                    <TextBlock Text="{loc:Loc E79BB8E5AFB9E99DA2E69DBFE5AEBDE5BAA6E79A84E799BEE58886E6AF94E38082}" Style="{StaticResource Desc}" Margin="0,3,0,6" />
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="46" />
+                                        </Grid.ColumnDefinitions>
+                                        <Slider x:Name="WidthSlider" Style="{StaticResource ThinSlider}" Minimum="20" Maximum="100" TickFrequency="5" IsSnapToTickEnabled="True"
+                                                ValueChanged="WidthSlider_ValueChanged" />
+                                        <TextBlock x:Name="WidthValue" Grid.Column="1" Text="50%" FontSize="13" FontWeight="SemiBold"
+                                                   Foreground="#FFFFFFFF" VerticalAlignment="Center" HorizontalAlignment="Right" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="{loc:Loc E99DA2E69DBF}" Style="{StaticResource CardTitle}" />
+                                    <TextBlock Style="{StaticResource Desc}" Margin="0,3,0,0"
+                                               Text="{loc:Loc E7A3A8E7A082E78EBBE79283E38081E59C86E8A792E5928C203620E58897E59BBEE6A087E6A0BCE698AFE59BBAE5AE9AE6A0B7E5BC8FE38082E99DA2E69DBFE9AB98E5BAA6E8B685E587BAE5B18FE5B995E697B6E58FAFE4B88AE4B88BE6BB9AE58AA8E38082}" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                        <!-- 关于 -->
+                        <StackPanel x:Name="PageAbout" Visibility="Collapsed">
+                            <TextBlock Text="{loc:Loc E585B3E4BA8E}" Style="{StaticResource SectionTitle}" />
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="{loc:Loc E8A7A6E68EA7E4B8ADE5BF83}" Style="{StaticResource CardTitle}" />
+                                    <TextBlock x:Name="AboutVersionText" Text="{loc:Loc 76302E352E3020C2B720E8A7A6E691B8E4BC98E58588E79A842057696E646F777320E68EA7E588B6E4B8ADE5BF83}" Style="{StaticResource Desc}" Margin="0,3,0,8" />
+                                    <TextBlock Style="{StaticResource Desc}" xml:space="preserve"
+                                               Text="{loc:Loc E8AEBEE7BDAEE69687E4BBB6E5928CE697A5E5BF97E983BDE59CA8E69CACE69CBAEFBC8CE4B88DE88194E7BD91E4B88AE4BCA0EFBC9BE58FAAE69C89E4BDA0E782B9E3808CE6A380E69FA5E69BB4E696B0E3808DE697B6E6898DE4BC9AE8AEBFE997AEE4B880E6ACA120476974487562E38082}" />
+                                    <StackPanel Orientation="Horizontal" Margin="0,10,0,0">
+                                        <Button Content="{loc:Loc E68993E5BC80E8AEBEE7BDAEE69687E4BBB6E5A4B9}" Style="{StaticResource Pill}" Click="OpenSettingsFolder_Click" />
+                                        <Button Content="{loc:Loc E68993E5BC80E697A5E5BF97}" Style="{StaticResource Pill}" Click="OpenLog_Click" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="{loc:Loc 47697448756220E4BB93E5BA93E4B88EE69BB4E696B0}" Style="{StaticResource CardTitle}" />
+                                    <TextBlock Style="{StaticResource Desc}" Margin="0,3,0,8"
+                                               Text="{loc:Loc E6BA90E7A081E38081E69BB4E696B0E8AFB4E6988EE5928CE5AE89E8A385E58C85E983BDE59CA82047697448756220E4B88AE38082E3808CE6A380E69FA5E69BB4E696B0E3808DE58FAAE59CA8E4BDA0E782B9E587BBE697B6E590912047697448756220E69FA5E8AFA2E4B880E6ACA1E69C80E696B0E78988E69CACE58FB7EFBC88E7BAAFE4BBA3E7A081E8AFB7E6B182EFBC8CE4B88DE58685E7BDAEE6B58FE8A788E599A8E58685E6A0B8EFBC8CE4B88DE5908EE58FB0E88194E7BD91EFBC89EFBC9BE3808CE68993E5BC80E4BB93E5BA93202F20E68993E5BC80E4B88BE8BDBDE9A1B5E3808DE4BAA4E7BB99E7B3BBE7BB9FE9BB98E8AEA4E6B58FE8A788E599A8E38082}" />
+                                    <Border Background="#1AFFFFFF" BorderBrush="#26FFFFFF" BorderThickness="1" CornerRadius="8" Padding="10,7" Margin="0,0,0,10">
+                                        <TextBlock x:Name="RepoUrlText" Text="https://github.com/nyaawa/TouchCenter" FontSize="12.5" Foreground="#FF6FB8FF" TextWrapping="Wrap" />
+                                    </Border>
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="{loc:Loc E68993E5BC80E4BB93E5BA93}" Style="{StaticResource Pill}" Click="OpenRepo_Click" />
+                                        <Button Content="{loc:Loc E5A48DE588B6E59CB0E59D80}" Style="{StaticResource Pill}" Click="CopyRepo_Click" />
+                                        <Button x:Name="UpdateCheckButton" Content="{loc:Loc E6A380E69FA5E69BB4E696B0}" Style="{StaticResource Pill}" Margin="0" />
+                                    </StackPanel>
+                                    <Grid Margin="0,8,0,0">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+                                        <TextBlock x:Name="UpdateStatusText" Text="" Style="{StaticResource Desc}" VerticalAlignment="Center" MinHeight="18" />
+                                        <Button x:Name="OpenDownloadButton" Grid.Column="1" Content="{loc:Loc E68993E5BC80E4B88BE8BDBDE9A1B5}" Style="{StaticResource PrimaryPill}"
+                                                Margin="10,0,0,0" VerticalAlignment="Center" Visibility="Collapsed" />
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}">
+                                <StackPanel>
+                                    <TextBlock Text="{loc:Loc E5A487E4BBBDE4B88EE8BF81E7A7BB}" Style="{StaticResource CardTitle}" />
+                                    <TextBlock Style="{StaticResource Desc}" Margin="0,3,0,10"
+                                               Text="{loc:Loc E68A8AE585A8E983A8E8AEBEE7BDAEE5AFBCE587BAE4B8BAE4B880E4B8AA204A534F4E20E69687E4BBB6EFBC8CE9878DE8A385E68896E68DA2E794B5E88491E5908EE58FAFE59CA8E8BF99E9878CE5AFBCE585A5E681A2E5A48DE38082E5AFBCE585A5E4BC9AE69BBFE68DA2E5BD93E5898DE79A84E585A8E983A8E8AEBEE7BDAEEFBC88E590ABE68C89E992AEE5B883E5B180E38081E6A8AAE69DA1E59BBAE5AE9AE78AB6E68081E4B88EE4BD8DE7BDAEE38081E59084E5BC80E585B3E38081E68C87E5AE9AE5BA94E794A8E38081E5BFABE68DB7E590AFE58AA8E38081E7958CE99DA2E8AFADE8A880E38081E585A8E5B18FE697B6E99A90E8978FE4B88EE585A8E5B180E5BFABE68DB7E994AEEFBC89EFBC8CE4BD86E4B88DE4BC9AE694B9E58F98E3808CE6ACA2E8BF8EE9A1B5E5B7B2E79C8BE8BF87E3808DE79A84E78AB6E68081E38082E5AFBCE585A5E697B6E4BC9AE6A0A1E9AA8CE69687E4BBB6E6A0BCE5BC8FEFBC8CE6A0BCE5BC8FE697A0E69588E68896E69687E4BBB6E8BF87E5A4A7E697B6E4BC9AE68AA5E99499E4B894E4B88DE694B9E58AA8E5BD93E5898DE8AEBEE7BDAEE38082}" />
+                                    <StackPanel Orientation="Horizontal">
+                                        <Button Content="{loc:Loc E5AFBCE587BAE8AEBEE7BDAEE280A6}" Style="{StaticResource Pill}" Click="ExportSettings_Click" />
+                                        <Button Content="{loc:Loc E5AFBCE585A5E8AEBEE7BDAEE280A6}" Style="{StaticResource Pill}" Click="ImportSettings_Click" />
+                                    </StackPanel>
+                                    <TextBlock x:Name="BackupStatusText" Style="{StaticResource Desc}" Margin="0,8,0,0" TextWrapping="Wrap" Visibility="Collapsed" />
+                                </StackPanel>
+                            </Border>
+                            <Border Style="{StaticResource Card}" BorderBrush="#40FF6B6B">
+                                <StackPanel>
+                                    <TextBlock Text="{loc:Loc E9878DE7BDAEE68980E69C89E8AEBEE7BDAE}" Style="{StaticResource CardTitle}" />
+                                    <TextBlock Text="{loc:Loc E6B885E999A4E68C89E992AEE5B883E5B180E38081E99A90E8978FE68C89E992AEE38081E9808FE6988EE5BAA6E38081E6A8AAE69DA1E59BBAE5AE9AE78AB6E68081E4B88EE4BD8DE7BDAEE38081E9A1B6E8BEB9E4B88BE68B89E696B9E5BC8FE38081E998B2E8AFAFE8A7A6E5BC80E585B3E38081E688AAE59BBEE4B88EE9809AE79FA5E5BC80E585B3E38081E68C87E5AE9AE5BA94E794A8E38081E5BFABE68DB7E590AFE58AA8E38081E7958CE99DA2E8AFADE8A880E38081E585A8E5B18FE697B6E99A90E8978FE4B88EE585A8E5B180E5BFABE68DB7E994AEEFBC8CE681A2E5A48DE9BB98E8AEA4E38082E6ADA4E6938DE4BD9CE4B88DE58FAFE692A4E99480E38082}" Style="{StaticResource Desc}" Margin="0,3,0,10" />
+                                    <Button Content="{loc:Loc E9878DE7BDAEE280A6}" Style="{StaticResource Pill}" Background="#40FF6B6B" HorizontalAlignment="Left" Click="ResetAll_Click" />
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,117 @@
+<Window x:Class="TouchCenter.QrScannerWindow"
+        xmlns:loc="clr-namespace:TouchCenter.Services"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="{loc:Loc E8A7A6E68EA7E4B8ADE5BF8320C2B720E689ABE7A081}"
+        Width="430"
+        SizeToContent="Height"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        Topmost="True"
+        WindowStartupLocation="CenterScreen"
+        UseLayoutRounding="True"
+        FontFamily="Microsoft YaHei UI">
+    <Window.Resources>
+        <Style x:Key="ScanButton" TargetType="{x:Type Button}">
+            <Setter Property="Foreground" Value="#FFFFFFFF" />
+            <Setter Property="Background" Value="#26FFFFFF" />
+            <Setter Property="Height" Value="36" />
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type Button}">
+                        <Border x:Name="Bd" CornerRadius="11" Background="{TemplateBinding Background}" RenderTransformOrigin="0.5,0.5">
+                            <Border.RenderTransform>
+                                <ScaleTransform ScaleX="1" ScaleY="1" />
+                            </Border.RenderTransform>
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#40FFFFFF" />
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="Bd" Property="Background" Value="#55FFFFFF" />
+                                <Setter TargetName="Bd" Property="RenderTransform">
+                                    <Setter.Value>
+                                        <ScaleTransform ScaleX="0.95" ScaleY="0.95" />
+                                    </Setter.Value>
+                                </Setter>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="False">
+                                <Setter Property="Opacity" Value="0.45" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </Window.Resources>
+
+    <Border x:Name="Root" CornerRadius="18" Background="#FA17171C" BorderBrush="#40FFFFFF" BorderThickness="1" Padding="18,12,18,16">
+        <StackPanel>
+            <!-- Title bar (drag to move) -->
+            <Grid x:Name="Header" Background="Transparent" MouseLeftButtonDown="Header_MouseLeftButtonDown" Margin="0,0,0,8">
+                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                    <TextBlock Text="&#xED14;" FontFamily="Segoe MDL2 Assets" FontSize="17" Foreground="#FFFFFFFF" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <TextBlock Text="{loc:Loc E689ABE7A081}" FontSize="17" FontWeight="Bold" Foreground="#FFFFFFFF" VerticalAlignment="Center" />
+                    <TextBlock Text="{loc:Loc E4BB85E59CA8E69CACE69CBAE8AF86E588ABEFBC8CE4B88DE88194E7BD91E4B88AE4BCA0}" FontSize="11" Foreground="#99FFFFFF" VerticalAlignment="Center" Margin="10,1,0,0" />
+                </StackPanel>
+                <Button x:Name="CloseButton" HorizontalAlignment="Right" Width="30" Height="30" Focusable="False" Cursor="Hand" Click="Close_Click" ToolTip="{loc:Loc E585B3E997AD}" Background="Transparent" BorderThickness="0">
+                    <Button.Template>
+                        <ControlTemplate TargetType="{x:Type Button}">
+                            <Border x:Name="Bd" CornerRadius="15" Background="{TemplateBinding Background}">
+                                <TextBlock Text="&#xE8BB;" FontFamily="Segoe MDL2 Assets" FontSize="12" Foreground="#F2FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="Bd" Property="Background" Value="#33FFFFFF" />
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Button.Template>
+                </Button>
+            </Grid>
+
+            <TextBlock x:Name="StatusText" Text="{loc:Loc E8AF86E588ABE5B18FE5B995E68896E59BBEE78987E4B8ADE79A84E4BA8CE7BBB4E7A081EFBC9BE69184E5838FE5A4B4E9BB98E8AEA4E585B3E997ADE38082}" TextWrapping="Wrap" FontSize="12" Foreground="#CCFFFFFF" Margin="0,0,0,10" />
+
+            <UniformGrid Columns="3" Margin="0,0,0,10">
+                <Button Style="{StaticResource ScanButton}" Click="Screen_Click" Margin="0,0,4,0" ToolTip="{loc:Loc E99A90E8978FE69CACE7AA97E58FA3E5B9B6E8AF86E588ABE4B8BBE5B18FE5B995E4B88AE79A84E4BA8CE7BBB4E7A081}">
+                    <TextBlock Text="{loc:Loc E8AF86E588ABE5B18FE5B995}" />
+                </Button>
+                <Button Style="{StaticResource ScanButton}" Click="Image_Click" Margin="4,0,4,0" ToolTip="{loc:Loc E98089E68BA9E4B880E5BCA0E69CACE59CB0E4BA8CE7BBB4E7A081E59BBEE78987}">
+                    <TextBlock Text="{loc:Loc E98089E68BA9E59BBEE78987}" />
+                </Button>
+                <Button x:Name="CameraButton" Style="{StaticResource ScanButton}" Click="Camera_Click" Margin="4,0,0,0" ToolTip="{loc:Loc E68993E5BC80202F20E585B3E997ADE69184E5838FE5A4B4E5AE9EE697B6E8AF86E588AB}">
+                    <TextBlock x:Name="CameraButtonText" Text="{loc:Loc E68993E5BC80E69184E5838FE5A4B4}" />
+                </Button>
+            </UniformGrid>
+
+            <Border Height="196" CornerRadius="13" Background="#3D000000" BorderBrush="#26FFFFFF" BorderThickness="1" ClipToBounds="True" Margin="0,0,0,10">
+                <Grid>
+                    <Image x:Name="PreviewImage" Stretch="Uniform" RenderOptions.BitmapScalingMode="HighQuality" />
+                    <TextBlock x:Name="PreviewHint" Text="{loc:Loc E69184E5838FE5A4B4E69CAAE5BC80E590AF}" FontSize="12" Foreground="#80FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+
+            <Border CornerRadius="12" Background="#66101014" BorderBrush="#26FFFFFF" BorderThickness="1" Padding="10,8">
+                <TextBox x:Name="ResultBox" Text="" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" MinHeight="56" MaxHeight="110" VerticalScrollBarVisibility="Auto"
+                         Background="Transparent" BorderThickness="0" Foreground="#FFFFFFFF" FontSize="12.5" CaretBrush="White" SelectionBrush="#FF168BFF" />
+            </Border>
+
+            <UniformGrid Columns="2" Margin="0,10,0,0">
+                <Button Style="{StaticResource ScanButton}" Click="Copy_Click" Margin="0,0,4,0">
+                    <TextBlock Text="{loc:Loc E5A48DE588B6E58685E5AEB9}" />
+                </Button>
+                <Button Style="{StaticResource ScanButton}" Click="OpenLink_Click" Margin="4,0,0,0">
+                    <TextBlock Text="{loc:Loc E68993E5BC80E993BEE68EA5EFBC88E4BB8520687474702F6874747073EFBC89}" />
+                </Button>
+            </UniformGrid>
+        </StackPanel>
+    </Border>
+</Window>
